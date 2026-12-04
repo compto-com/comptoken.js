@@ -131,16 +131,11 @@ export function getCompUsdcPoolAddresses(program: ComptokenProgram) {
     const raydiumProgramId = getRaydiumCpSwapProgramId(program);
     const poolState = program.constants.compUsdcPoolAddress;
 
-    const ammConfigIndex = Buffer.alloc(2);
-    ammConfigIndex.writeUInt16BE(program.constants.raydiumAmmConfigIndex);
-
     const pda = (seeds: Buffer[]) => PublicKey.findProgramAddressSync(seeds, raydiumProgramId)[0];
     const vault = (mint: PublicKey) => pda([Buffer.from("pool_vault"), poolState.toBuffer(), mint.toBuffer()]);
 
     return {
         poolState,
-        ammConfig: pda([Buffer.from("amm_config"), ammConfigIndex]),
-        lpMint: pda([Buffer.from("pool_lp_mint"), poolState.toBuffer()]),
         poolComptokenVault: vault(getUnstakedMintAddress(program)),
         poolUsdcVault: vault(program.constants.usdcMintAddress),
         observationState: pda([Buffer.from("observation"), poolState.toBuffer()]),
