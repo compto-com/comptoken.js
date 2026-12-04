@@ -27,11 +27,6 @@ export type Comptoken = {
       ],
       "accounts": [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
-        },
-        {
           "name": "globalData",
           "pda": {
             "seeds": [
@@ -80,17 +75,6 @@ export type Comptoken = {
           }
         },
         {
-          "name": "usdcMint",
-          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
-        },
-        {
-          "name": "lpMint",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
-          "writable": true
-        },
-        {
           "name": "comptokenLiquidityTokenAccount",
           "writable": true,
           "pda": {
@@ -118,162 +102,19 @@ export type Comptoken = {
           }
         },
         {
-          "name": "usdcLiquidityTokenAccount",
+          "name": "poolState",
           "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  108,
-                  105,
-                  113,
-                  117,
-                  105,
-                  100,
-                  105,
-                  116,
-                  121,
-                  95,
-                  85,
-                  83,
-                  68,
-                  67
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "comptokenLpTokenAccount",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "globalData"
-              },
-              {
-                "kind": "account",
-                "path": "tokenProgram"
-              },
-              {
-                "kind": "account",
-                "path": "lpMint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140,
-                151,
-                37,
-                143,
-                78,
-                36,
-                137,
-                241,
-                187,
-                61,
-                16,
-                41,
-                20,
-                142,
-                13,
-                131,
-                11,
-                90,
-                19,
-                153,
-                218,
-                255,
-                16,
-                132,
-                4,
-                142,
-                123,
-                216,
-                219,
-                233,
-                248,
-                89
-              ]
-            }
-          }
+          "address": "9B72X3gLumHgEaoqnJGyV8S2pXeiZYuNvEUrGchzz8Js"
         },
         {
           "name": "poolComptokenVault",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
           "writable": true
         },
         {
-          "name": "poolUsdcVault",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
-          "writable": true
-        },
-        {
-          "name": "poolState",
-          "writable": true,
-          "address": "2wRw8foEASWECmNLu1aWsEtSr4wfVfWqGXPkqYGU1BcE"
-        },
-        {
-          "name": "ammConfig",
-          "docs": [
-            "address validated against pool_state in the handler"
-          ]
-        },
-        {
-          "name": "raydiumAuthority",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  118,
-                  97,
-                  117,
-                  108,
-                  116,
-                  95,
-                  97,
-                  110,
-                  100,
-                  95,
-                  108,
-                  112,
-                  95,
-                  109,
-                  105,
-                  110,
-                  116,
-                  95,
-                  97,
-                  117,
-                  116,
-                  104,
-                  95,
-                  115,
-                  101,
-                  101,
-                  100
-                ]
-              }
-            ],
-            "program": {
-              "kind": "account",
-              "path": "raydiumCpSwapProgram"
-            }
-          }
+          "name": "poolUsdcVault"
         },
         {
           "name": "observationState",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
           "writable": true
         },
         {
@@ -281,20 +122,8 @@ export type Comptoken = {
           "address": "GVSzpfu4CzCxgU7wNeNy4eCeDX6R7ecY3vKSRLuDJfu1"
         },
         {
-          "name": "tokenProgram",
-          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-        },
-        {
           "name": "token2022Program",
           "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
-        },
-        {
-          "name": "associatedTokenProgram",
-          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-        },
-        {
-          "name": "systemProgram",
-          "address": "11111111111111111111111111111111"
         }
       ],
       "args": []
@@ -1026,6 +855,9 @@ export type Comptoken = {
         },
         {
           "name": "globalData",
+          "docs": [
+            "only needed if rebinding a world id that was previously unverified"
+          ],
           "writable": true,
           "optional": true,
           "pda": {
@@ -2169,19 +2001,6 @@ export type Comptoken = {
   ],
   "accounts": [
     {
-      "name": "ammConfig",
-      "discriminator": [
-        218,
-        244,
-        33,
-        104,
-        203,
-        203,
-        43,
-        111
-      ]
-    },
-    {
       "name": "config",
       "discriminator": [
         155,
@@ -2231,32 +2050,6 @@ export type Comptoken = {
         158,
         187,
         133
-      ]
-    },
-    {
-      "name": "observationState",
-      "discriminator": [
-        122,
-        174,
-        197,
-        53,
-        129,
-        9,
-        165,
-        132
-      ]
-    },
-    {
-      "name": "poolState",
-      "discriminator": [
-        247,
-        237,
-        227,
-        245,
-        215,
-        195,
-        222,
-        70
       ]
     },
     {
@@ -2354,76 +2147,11 @@ export type Comptoken = {
     },
     {
       "code": 6013,
-      "name": "liquidityPoolFeeNotZero",
-      "msg": "Liquidity pool has non-zero fee"
-    },
-    {
-      "code": 6014,
-      "name": "liquidityPoolEmpty",
-      "msg": "Liquidity pool is empty"
+      "name": "dailyDistributionNotRun",
+      "msg": "Daily distribution has not been run today"
     }
   ],
   "types": [
-    {
-      "name": "ammConfig",
-      "docs": [
-        "Holds the current owner of the factory"
-      ],
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "bump",
-            "type": "u8"
-          },
-          {
-            "name": "disableCreatePool",
-            "type": "bool"
-          },
-          {
-            "name": "index",
-            "type": "u16"
-          },
-          {
-            "name": "tradeFeeRate",
-            "type": "u64"
-          },
-          {
-            "name": "protocolFeeRate",
-            "type": "u64"
-          },
-          {
-            "name": "fundFeeRate",
-            "type": "u64"
-          },
-          {
-            "name": "createPoolFee",
-            "type": "u64"
-          },
-          {
-            "name": "protocolOwner",
-            "type": "pubkey"
-          },
-          {
-            "name": "fundOwner",
-            "type": "pubkey"
-          },
-          {
-            "name": "creatorFeeRate",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                15
-              ]
-            }
-          }
-        ]
-      }
-    },
     {
       "name": "config",
       "type": {
@@ -2699,220 +2427,6 @@ export type Comptoken = {
           {
             "name": "userWallet",
             "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
-      "name": "observation",
-      "docs": [
-        "The element of observations in ObservationState"
-      ],
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "blockTimestamp",
-            "type": "u64"
-          },
-          {
-            "name": "cumulativeToken0PriceX32",
-            "type": "u128"
-          },
-          {
-            "name": "cumulativeToken1PriceX32",
-            "type": "u128"
-          }
-        ]
-      }
-    },
-    {
-      "name": "observationState",
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "initialized",
-            "type": "bool"
-          },
-          {
-            "name": "observationIndex",
-            "type": "u16"
-          },
-          {
-            "name": "poolId",
-            "type": "pubkey"
-          },
-          {
-            "name": "observations",
-            "type": {
-              "array": [
-                {
-                  "defined": {
-                    "name": "observation"
-                  }
-                },
-                100
-              ]
-            }
-          },
-          {
-            "name": "lastUpdateTimestamp",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                3
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
-      "name": "poolState",
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "ammConfig",
-            "type": "pubkey"
-          },
-          {
-            "name": "poolCreator",
-            "type": "pubkey"
-          },
-          {
-            "name": "token0Vault",
-            "type": "pubkey"
-          },
-          {
-            "name": "token1Vault",
-            "type": "pubkey"
-          },
-          {
-            "name": "lpMint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token0Mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token1Mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token0Program",
-            "type": "pubkey"
-          },
-          {
-            "name": "token1Program",
-            "type": "pubkey"
-          },
-          {
-            "name": "observationKey",
-            "type": "pubkey"
-          },
-          {
-            "name": "authBump",
-            "type": "u8"
-          },
-          {
-            "name": "status",
-            "type": "u8"
-          },
-          {
-            "name": "lpMintDecimals",
-            "type": "u8"
-          },
-          {
-            "name": "mint0Decimals",
-            "type": "u8"
-          },
-          {
-            "name": "mint1Decimals",
-            "type": "u8"
-          },
-          {
-            "name": "lpSupply",
-            "type": "u64"
-          },
-          {
-            "name": "protocolFeesToken0",
-            "type": "u64"
-          },
-          {
-            "name": "protocolFeesToken1",
-            "type": "u64"
-          },
-          {
-            "name": "fundFeesToken0",
-            "type": "u64"
-          },
-          {
-            "name": "fundFeesToken1",
-            "type": "u64"
-          },
-          {
-            "name": "openTime",
-            "type": "u64"
-          },
-          {
-            "name": "recentEpoch",
-            "type": "u64"
-          },
-          {
-            "name": "creatorFeeOn",
-            "type": "u8"
-          },
-          {
-            "name": "enableCreatorFee",
-            "type": "bool"
-          },
-          {
-            "name": "padding1",
-            "type": {
-              "array": [
-                "u8",
-                6
-              ]
-            }
-          },
-          {
-            "name": "creatorFeesToken0",
-            "type": "u64"
-          },
-          {
-            "name": "creatorFeesToken1",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                28
-              ]
-            }
           }
         ]
       }
@@ -3278,7 +2792,7 @@ export type Comptoken = {
     {
       "name": "compUsdcPoolAddress",
       "type": "pubkey",
-      "value": "2wRw8foEASWECmNLu1aWsEtSr4wfVfWqGXPkqYGU1BcE"
+      "value": "9B72X3gLumHgEaoqnJGyV8S2pXeiZYuNvEUrGchzz8Js"
     },
     {
       "name": "dailyDistributionDataHistoryLength",
@@ -3301,19 +2815,9 @@ export type Comptoken = {
       "value": "[103, 108, 111, 98, 97, 108, 95, 100, 97, 116, 97]"
     },
     {
-      "name": "liquidityMaxPriceDeviationBps",
-      "type": "u64",
-      "value": "200"
-    },
-    {
       "name": "liquidityPoolPercent",
       "type": "f64",
       "value": "0.05"
-    },
-    {
-      "name": "liquidityTwapMinWindowSeconds",
-      "type": "u64",
-      "value": "1440"
     },
     {
       "name": "miningRewardAmount",
@@ -3344,11 +2848,6 @@ export type Comptoken = {
       "name": "proofDifficultyNbitsDevnet",
       "type": "u32",
       "value": "487501272"
-    },
-    {
-      "name": "raydiumAmmConfigIndex",
-      "type": "u16",
-      "value": "0"
     },
     {
       "name": "reverifySignalAction",
