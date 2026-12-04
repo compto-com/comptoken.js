@@ -2,12 +2,14 @@ import assert from "assert";
 
 import BN from "bn.js";
 
-import type { Connection, TransactionSignature } from "@solana/web3.js";
+import type { Connection, PublicKey, TransactionSignature } from "@solana/web3.js";
 import type { ComptokenProgram } from "./types.js";
 
-export function getReturnLog(logs: string[]) {
+/** finds the first program return log; if `programId` is given, only logs from that program are considered */
+export function getReturnLog(logs: string[], programId?: PublicKey) {
     const prefix = "Program return: ";
-    let retLog = logs.find((msg) => msg.startsWith(prefix))?.slice(prefix.length);
+    const search = programId ? `${prefix}${programId.toBase58()} ` : prefix;
+    let retLog = logs.find((msg) => msg.startsWith(search))?.slice(prefix.length);
     if (!retLog) {
         throw new Error("No program return log found");
     }
@@ -43,7 +45,7 @@ export async function syncValidBlockhashesReturn({
     if (tx?.meta?.logMessages === undefined || tx?.meta?.logMessages === null) {
         throw new Error("Failed to get transaction logs for valid blockhashes");
     }
-    const { buffer } = getReturnLog(tx.meta.logMessages);
+    const { buffer } = getReturnLog(tx.meta.logMessages, program.programId);
     return decodeValidBlockhashesReturn(program, buffer);
 }
 

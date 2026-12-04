@@ -199,6 +199,18 @@ await transferChecked(
 Notes
 
 - `transactions.*` methods expect a `Signer` for `accounts.userWallet` (for example, a `Keypair`).
+- `transactions.*` methods that send a transaction accept optional `preInstructions` and `postInstructions`, which run atomically in the same transaction, plus `signers` for any extra signers those instructions need:
+
+    ```js
+    await transactions.addLiquidity({
+        program,
+        preInstructions: [
+            web3.ComputeBudgetProgram.setComputeUnitPrice({ microLamports: 1000 }),
+            await transactions.methodBuilders.dailyDistributionBuilder({ program }).instruction(),
+        ],
+    });
+    ```
+
 - `getComptokenConstants()` returns constants from the bundled default comptoken IDL, or from the IDL passed to it.
 - `program.constants` is available on wrapped programs and contains useful IDL constants (seeds, mint decimals, reward amounts, etc.).
 - `ComptokenProof.mine(...)` is test-only convenience and should not be used in production mining paths.
