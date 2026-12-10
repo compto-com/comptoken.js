@@ -1,4 +1,4 @@
-import { PublicKey, type Signer, type TransactionSignature } from "@solana/web3.js";
+import { PublicKey, type Signer, type TransactionInstruction, type TransactionSignature } from "@solana/web3.js";
 
 import * as addresses from "./addresses.js";
 import { ComptokenProof } from "./comptokenProof.js";
@@ -8,18 +8,43 @@ import * as utils from "./utils.js";
 
 export { methodBuilders };
 
+/** extra instructions to run atomically, in the same transaction as the comptoken instruction */
+export type ExtraInstructions = {
+    /** instructions to run before the comptoken instruction (e.g. compute budget, token account creation) */
+    preInstructions?: TransactionInstruction[];
+    /** instructions to run after the comptoken instruction */
+    postInstructions?: TransactionInstruction[];
+    /** additional signers required by `preInstructions`/`postInstructions` */
+    signers?: Signer[];
+};
+
+interface RpcBuilder {
+    preInstructions(ixs: TransactionInstruction[]): RpcBuilder;
+    postInstructions(ixs: TransactionInstruction[]): RpcBuilder;
+    signers(signers: Signer[]): RpcBuilder;
+    rpc(): Promise<TransactionSignature>;
+}
+
+function sendRpc(
+    builder: RpcBuilder,
+    { preInstructions = [], postInstructions = [], signers = [] }: ExtraInstructions,
+): Promise<TransactionSignature> {
+    return builder.preInstructions(preInstructions).postInstructions(postInstructions).signers(signers).rpc();
+}
+
 export async function addLiquidity({
     program,
     accounts: {
         pool = addresses.getCompUsdcPoolAddresses(program), //
     } = {},
+    ...extras
 }: {
     program: ComptokenProgram;
     accounts?: {
         pool?: Omit<addresses.CompUsdcPoolAddresses, "poolState">;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.addLiquidityBuilder({ program, accounts: { pool } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(methodBuilders.addLiquidityBuilder({ program, accounts: { pool } }), extras);
 }
 
 export async function collect({
@@ -28,14 +53,18 @@ export async function collect({
         userWallet,
         userUnstakedTokenAccount = addresses.getUserUnstakedAssociatedTokenAddress(program, userWallet.publicKey), //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     accounts: {
         userWallet: Signer;
         userUnstakedTokenAccount?: PublicKey;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.collectBuilder({ program, accounts: { userWallet, userUnstakedTokenAccount } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.collectBuilder({ program, accounts: { userWallet, userUnstakedTokenAccount } }),
+        extras,
+    );
 }
 
 export async function createUserDataAccount({
@@ -45,6 +74,7 @@ export async function createUserDataAccount({
         userWallet,
         payer = userWallet, //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     capacity?: number;
@@ -52,24 +82,29 @@ export async function createUserDataAccount({
         userWallet: Signer;
         payer?: Signer;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.createUserDataAccountBuilder({ program, capacity, accounts: { userWallet, payer } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.createUserDataAccountBuilder({ program, capacity, accounts: { userWallet, payer } }),
+        extras,
+    );
 }
 
 export async function dailyDistribution({
-    program, //
+    program,
+    ...extras
 }: {
     program: ComptokenProgram;
-}): Promise<TransactionSignature> {
-    return methodBuilders.dailyDistributionBuilder({ program }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(methodBuilders.dailyDistributionBuilder({ program }), extras);
 }
 
 function syncValidBlockhashesRPC({
-    program, //
+    program,
+    ...extras
 }: {
     program: ComptokenProgram;
-}): Promise<TransactionSignature> {
-    return methodBuilders.syncValidBlockhashesBuilder({ program }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(methodBuilders.syncValidBlockhashesBuilder({ program }), extras);
 }
 
 /**
@@ -79,11 +114,12 @@ function syncValidBlockhashesRPC({
  * to manually retrieve valid blockhashes, use {@link utils.syncValidBlockhashesReturn|syncValidBlockhashesReturn} on the returned signature.
  */
 export async function syncValidBlockhashes({
-    program, //
+    program,
+    ...extras
 }: {
     program: ComptokenProgram;
-}): Promise<{ sig: TransactionSignature; result: { announced: Buffer; valid: Buffer } }> {
-    const sig = await syncValidBlockhashesRPC({ program });
+} & ExtraInstructions): Promise<{ sig: TransactionSignature; result: { announced: Buffer; valid: Buffer } }> {
+    const sig = await syncValidBlockhashesRPC({ program, ...extras });
     const result = await utils.syncValidBlockhashesReturn({ program, sig });
     return { sig, result };
 }
@@ -95,6 +131,7 @@ export async function resizeUserDataAccount({
         userWallet,
         payer = userWallet, //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     newCapacity: number;
@@ -102,8 +139,11 @@ export async function resizeUserDataAccount({
         userWallet: Signer;
         payer?: Signer;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.resizeUserDataAccountBuilder({ program, newCapacity, accounts: { userWallet, payer } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.resizeUserDataAccountBuilder({ program, newCapacity, accounts: { userWallet, payer } }),
+        extras,
+    );
 }
 
 type ReverifyArgs = {
@@ -115,10 +155,11 @@ type ReverifyArgs = {
     accounts: {
         userWallet: Signer;
     };
-};
+} & ExtraInstructions;
 
 /**
  * fetches the user's data to decide whether globalData is needed (only when verification is `unverified`).
+ * the fetch happens before the transaction is sent, so it does not see the effects of `preInstructions`.
  * use {@link reverifyTransfer} or {@link reverifySameAccount} to skip the fetch.
  */
 export async function reverify({
@@ -130,6 +171,7 @@ export async function reverify({
     accounts: {
         userWallet, //
     },
+    ...extras
 }: ReverifyArgs): Promise<TransactionSignature> {
     const userData = await program.account.userData.fetch(addresses.getUserDataAddress(program, userWallet.publicKey));
     if ("unverified" in userData.verification) {
@@ -140,6 +182,7 @@ export async function reverify({
             nullifierHash,
             proof,
             accounts: { userWallet },
+            ...extras,
         });
     }
     return reverifySameAccount({
@@ -149,6 +192,7 @@ export async function reverify({
         nullifierHash,
         proof,
         accounts: { userWallet },
+        ...extras,
     });
 }
 
@@ -165,17 +209,19 @@ export async function reverifyTransfer({
     accounts: {
         userWallet, //
     },
+    ...extras
 }: ReverifyArgs): Promise<TransactionSignature> {
-    return methodBuilders
-        .reverifyBuilder({
+    return sendRpc(
+        methodBuilders.reverifyBuilder({
             program,
             solanaWorldIdProgram,
             rootHash,
             nullifierHash,
             proof,
             accounts: { userWallet, globalData: addresses.getGlobalDataAddress(program) },
-        })
-        .rpc();
+        }),
+        extras,
+    );
 }
 
 /**
@@ -190,17 +236,19 @@ export async function reverifySameAccount({
     accounts: {
         userWallet, //
     },
+    ...extras
 }: ReverifyArgs): Promise<TransactionSignature> {
-    return methodBuilders
-        .reverifyBuilder({
+    return sendRpc(
+        methodBuilders.reverifyBuilder({
             program,
             solanaWorldIdProgram,
             rootHash,
             nullifierHash,
             proof,
             accounts: { userWallet, globalData: null },
-        })
-        .rpc();
+        }),
+        extras,
+    );
 }
 
 export async function stake({
@@ -210,6 +258,7 @@ export async function stake({
         userWallet,
         userUnstakedTokenAccount = addresses.getUserUnstakedAssociatedTokenAddress(program, userWallet.publicKey), //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     amount: number;
@@ -217,8 +266,11 @@ export async function stake({
         userWallet: Signer;
         userUnstakedTokenAccount?: PublicKey;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.stakeBuilder({ program, amount, accounts: { userWallet, userUnstakedTokenAccount } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.stakeBuilder({ program, amount, accounts: { userWallet, userUnstakedTokenAccount } }),
+        extras,
+    );
 }
 
 export async function submitMiningProof({
@@ -228,6 +280,7 @@ export async function submitMiningProof({
         userWallet,
         userUnstakedTokenAccount = addresses.getUserUnstakedAssociatedTokenAddress(program, userWallet.publicKey), //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     proof: ComptokenProof;
@@ -235,14 +288,15 @@ export async function submitMiningProof({
         userWallet: Signer;
         userUnstakedTokenAccount?: PublicKey;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders
-        .submitMiningProofBuilder({
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.submitMiningProofBuilder({
             program,
             proof,
             accounts: { userWallet, userUnstakedTokenAccount },
-        })
-        .rpc();
+        }),
+        extras,
+    );
 }
 
 export async function unstake({
@@ -252,6 +306,7 @@ export async function unstake({
         userWallet,
         userUnstakedTokenAccount = addresses.getUserUnstakedAssociatedTokenAddress(program, userWallet.publicKey), //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     amount: number;
@@ -259,8 +314,11 @@ export async function unstake({
         userWallet: Signer;
         userUnstakedTokenAccount?: PublicKey;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders.unstakeBuilder({ program, amount, accounts: { userWallet, userUnstakedTokenAccount } }).rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.unstakeBuilder({ program, amount, accounts: { userWallet, userUnstakedTokenAccount } }),
+        extras,
+    );
 }
 
 export async function unverifyWithProofRecovery({
@@ -272,6 +330,7 @@ export async function unverifyWithProofRecovery({
     accounts: {
         user, //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     solanaWorldIdProgram: SolanaWorldIdProgram;
@@ -281,17 +340,18 @@ export async function unverifyWithProofRecovery({
     accounts: {
         user: PublicKey;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders
-        .unverifyWithProofRecoveryBuilder({
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.unverifyWithProofRecoveryBuilder({
             program,
             solanaWorldIdProgram,
             rootHash,
             nullifierHash,
             proof,
             accounts: { user },
-        })
-        .rpc();
+        }),
+        extras,
+    );
 }
 
 export async function unverifyWithWalletSignature({
@@ -300,16 +360,18 @@ export async function unverifyWithWalletSignature({
     accounts: {
         userWallet, //
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     nullifierHash: Buffer;
     accounts: {
         userWallet: Signer;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders
-        .unverifyWithWalletSignatureBuilder({ program, nullifierHash, accounts: { userWallet } })
-        .rpc();
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.unverifyWithWalletSignatureBuilder({ program, nullifierHash, accounts: { userWallet } }),
+        extras,
+    );
 }
 
 export async function verify({
@@ -323,6 +385,7 @@ export async function verify({
         userUnstakedTokenAccount = addresses.getUserUnstakedAssociatedTokenAddress(program, userWallet.publicKey),
         payer = userWallet,
     },
+    ...extras
 }: {
     program: ComptokenProgram;
     solanaWorldIdProgram: SolanaWorldIdProgram;
@@ -334,17 +397,18 @@ export async function verify({
         userUnstakedTokenAccount?: PublicKey;
         payer?: Signer;
     };
-}): Promise<TransactionSignature> {
-    return methodBuilders
-        .verifyBuilder({
+} & ExtraInstructions): Promise<TransactionSignature> {
+    return sendRpc(
+        methodBuilders.verifyBuilder({
             program,
             solanaWorldIdProgram,
             rootHash,
             nullifierHash,
             proof,
             accounts: { userWallet, userUnstakedTokenAccount, payer },
-        })
-        .rpc();
+        }),
+        extras,
+    );
 }
 
 // special helper to get total comptoken balance (staked + unstaked) for a user
