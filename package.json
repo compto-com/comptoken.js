@@ -1,7 +1,7 @@
 {
     "type": "module",
     "name": "@compto/comptoken.js",
-    "version": "0.3.0",
+    "version": "0.3.2",
     "description": "helper functions for calling the Comptoken RPC calls on Solana",
     "main": "index.js",
     "exports": {

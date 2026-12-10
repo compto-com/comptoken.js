@@ -21,11 +21,6 @@
       ],
       "accounts": [
         {
-          "name": "payer",
-          "writable": true,
-          "signer": true
-        },
-        {
           "name": "global_data",
           "pda": {
             "seeds": [
@@ -74,17 +69,6 @@
           }
         },
         {
-          "name": "usdc_mint",
-          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
-        },
-        {
-          "name": "lp_mint",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
-          "writable": true
-        },
-        {
           "name": "comptoken_liquidity_token_account",
           "writable": true,
           "pda": {
@@ -112,162 +96,19 @@
           }
         },
         {
-          "name": "usdc_liquidity_token_account",
+          "name": "pool_state",
           "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  108,
-                  105,
-                  113,
-                  117,
-                  105,
-                  100,
-                  105,
-                  116,
-                  121,
-                  95,
-                  85,
-                  83,
-                  68,
-                  67
-                ]
-              }
-            ]
-          }
-        },
-        {
-          "name": "comptoken_lp_token_account",
-          "writable": true,
-          "pda": {
-            "seeds": [
-              {
-                "kind": "account",
-                "path": "global_data"
-              },
-              {
-                "kind": "account",
-                "path": "token_program"
-              },
-              {
-                "kind": "account",
-                "path": "lp_mint"
-              }
-            ],
-            "program": {
-              "kind": "const",
-              "value": [
-                140,
-                151,
-                37,
-                143,
-                78,
-                36,
-                137,
-                241,
-                187,
-                61,
-                16,
-                41,
-                20,
-                142,
-                13,
-                131,
-                11,
-                90,
-                19,
-                153,
-                218,
-                255,
-                16,
-                132,
-                4,
-                142,
-                123,
-                216,
-                219,
-                233,
-                248,
-                89
-              ]
-            }
-          }
+          "address": "9B72X3gLumHgEaoqnJGyV8S2pXeiZYuNvEUrGchzz8Js"
         },
         {
           "name": "pool_comptoken_vault",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
           "writable": true
         },
         {
-          "name": "pool_usdc_vault",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
-          "writable": true
-        },
-        {
-          "name": "pool_state",
-          "writable": true,
-          "address": "2wRw8foEASWECmNLu1aWsEtSr4wfVfWqGXPkqYGU1BcE"
-        },
-        {
-          "name": "amm_config",
-          "docs": [
-            "address validated against pool_state in the handler"
-          ]
-        },
-        {
-          "name": "raydium_authority",
-          "pda": {
-            "seeds": [
-              {
-                "kind": "const",
-                "value": [
-                  118,
-                  97,
-                  117,
-                  108,
-                  116,
-                  95,
-                  97,
-                  110,
-                  100,
-                  95,
-                  108,
-                  112,
-                  95,
-                  109,
-                  105,
-                  110,
-                  116,
-                  95,
-                  97,
-                  117,
-                  116,
-                  104,
-                  95,
-                  115,
-                  101,
-                  101,
-                  100
-                ]
-              }
-            ],
-            "program": {
-              "kind": "account",
-              "path": "raydium_cp_swap_program"
-            }
-          }
+          "name": "pool_usdc_vault"
         },
         {
           "name": "observation_state",
-          "docs": [
-            "validated against pool_state in the handler"
-          ],
           "writable": true
         },
         {
@@ -275,20 +116,8 @@
           "address": "GVSzpfu4CzCxgU7wNeNy4eCeDX6R7ecY3vKSRLuDJfu1"
         },
         {
-          "name": "token_program",
-          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
-        },
-        {
           "name": "token_2022_program",
           "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
-        },
-        {
-          "name": "associated_token_program",
-          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
-        },
-        {
-          "name": "system_program",
-          "address": "11111111111111111111111111111111"
         }
       ],
       "args": []
@@ -1020,6 +849,9 @@
         },
         {
           "name": "global_data",
+          "docs": [
+            "only needed if rebinding a world id that was previously unverified"
+          ],
           "writable": true,
           "optional": true,
           "pda": {
@@ -2163,19 +1995,6 @@
   ],
   "accounts": [
     {
-      "name": "AmmConfig",
-      "discriminator": [
-        218,
-        244,
-        33,
-        104,
-        203,
-        203,
-        43,
-        111
-      ]
-    },
-    {
       "name": "Config",
       "discriminator": [
         155,
@@ -2225,32 +2044,6 @@
         158,
         187,
         133
-      ]
-    },
-    {
-      "name": "ObservationState",
-      "discriminator": [
-        122,
-        174,
-        197,
-        53,
-        129,
-        9,
-        165,
-        132
-      ]
-    },
-    {
-      "name": "PoolState",
-      "discriminator": [
-        247,
-        237,
-        227,
-        245,
-        215,
-        195,
-        222,
-        70
       ]
     },
     {
@@ -2348,76 +2141,11 @@
     },
     {
       "code": 6013,
-      "name": "LiquidityPoolFeeNotZero",
-      "msg": "Liquidity pool has non-zero fee"
-    },
-    {
-      "code": 6014,
-      "name": "LiquidityPoolEmpty",
-      "msg": "Liquidity pool is empty"
+      "name": "DailyDistributionNotRun",
+      "msg": "Daily distribution has not been run today"
     }
   ],
   "types": [
-    {
-      "name": "AmmConfig",
-      "docs": [
-        "Holds the current owner of the factory"
-      ],
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "bump",
-            "type": "u8"
-          },
-          {
-            "name": "disable_create_pool",
-            "type": "bool"
-          },
-          {
-            "name": "index",
-            "type": "u16"
-          },
-          {
-            "name": "trade_fee_rate",
-            "type": "u64"
-          },
-          {
-            "name": "protocol_fee_rate",
-            "type": "u64"
-          },
-          {
-            "name": "fund_fee_rate",
-            "type": "u64"
-          },
-          {
-            "name": "create_pool_fee",
-            "type": "u64"
-          },
-          {
-            "name": "protocol_owner",
-            "type": "pubkey"
-          },
-          {
-            "name": "fund_owner",
-            "type": "pubkey"
-          },
-          {
-            "name": "creator_fee_rate",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                15
-              ]
-            }
-          }
-        ]
-      }
-    },
     {
       "name": "Config",
       "type": {
@@ -2693,220 +2421,6 @@
           {
             "name": "user_wallet",
             "type": "pubkey"
-          }
-        ]
-      }
-    },
-    {
-      "name": "Observation",
-      "docs": [
-        "The element of observations in ObservationState"
-      ],
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "block_timestamp",
-            "type": "u64"
-          },
-          {
-            "name": "cumulative_token_0_price_x32",
-            "type": "u128"
-          },
-          {
-            "name": "cumulative_token_1_price_x32",
-            "type": "u128"
-          }
-        ]
-      }
-    },
-    {
-      "name": "ObservationState",
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "initialized",
-            "type": "bool"
-          },
-          {
-            "name": "observation_index",
-            "type": "u16"
-          },
-          {
-            "name": "pool_id",
-            "type": "pubkey"
-          },
-          {
-            "name": "observations",
-            "type": {
-              "array": [
-                {
-                  "defined": {
-                    "name": "Observation"
-                  }
-                },
-                100
-              ]
-            }
-          },
-          {
-            "name": "last_update_timestamp",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                3
-              ]
-            }
-          }
-        ]
-      }
-    },
-    {
-      "name": "PoolState",
-      "serialization": "bytemuckunsafe",
-      "repr": {
-        "kind": "c",
-        "packed": true
-      },
-      "type": {
-        "kind": "struct",
-        "fields": [
-          {
-            "name": "amm_config",
-            "type": "pubkey"
-          },
-          {
-            "name": "pool_creator",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_0_vault",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_1_vault",
-            "type": "pubkey"
-          },
-          {
-            "name": "lp_mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_0_mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_1_mint",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_0_program",
-            "type": "pubkey"
-          },
-          {
-            "name": "token_1_program",
-            "type": "pubkey"
-          },
-          {
-            "name": "observation_key",
-            "type": "pubkey"
-          },
-          {
-            "name": "auth_bump",
-            "type": "u8"
-          },
-          {
-            "name": "status",
-            "type": "u8"
-          },
-          {
-            "name": "lp_mint_decimals",
-            "type": "u8"
-          },
-          {
-            "name": "mint_0_decimals",
-            "type": "u8"
-          },
-          {
-            "name": "mint_1_decimals",
-            "type": "u8"
-          },
-          {
-            "name": "lp_supply",
-            "type": "u64"
-          },
-          {
-            "name": "protocol_fees_token_0",
-            "type": "u64"
-          },
-          {
-            "name": "protocol_fees_token_1",
-            "type": "u64"
-          },
-          {
-            "name": "fund_fees_token_0",
-            "type": "u64"
-          },
-          {
-            "name": "fund_fees_token_1",
-            "type": "u64"
-          },
-          {
-            "name": "open_time",
-            "type": "u64"
-          },
-          {
-            "name": "recent_epoch",
-            "type": "u64"
-          },
-          {
-            "name": "creator_fee_on",
-            "type": "u8"
-          },
-          {
-            "name": "enable_creator_fee",
-            "type": "bool"
-          },
-          {
-            "name": "padding1",
-            "type": {
-              "array": [
-                "u8",
-                6
-              ]
-            }
-          },
-          {
-            "name": "creator_fees_token_0",
-            "type": "u64"
-          },
-          {
-            "name": "creator_fees_token_1",
-            "type": "u64"
-          },
-          {
-            "name": "padding",
-            "type": {
-              "array": [
-                "u64",
-                28
-              ]
-            }
           }
         ]
       }
@@ -3272,7 +2786,7 @@
     {
       "name": "COMP_USDC_POOL_ADDRESS",
       "type": "pubkey",
-      "value": "2wRw8foEASWECmNLu1aWsEtSr4wfVfWqGXPkqYGU1BcE"
+      "value": "9B72X3gLumHgEaoqnJGyV8S2pXeiZYuNvEUrGchzz8Js"
     },
     {
       "name": "DAILY_DISTRIBUTION_DATA_HISTORY_LENGTH",
@@ -3295,19 +2809,9 @@
       "value": "[103, 108, 111, 98, 97, 108, 95, 100, 97, 116, 97]"
     },
     {
-      "name": "LIQUIDITY_MAX_PRICE_DEVIATION_BPS",
-      "type": "u64",
-      "value": "200"
-    },
-    {
       "name": "LIQUIDITY_POOL_PERCENT",
       "type": "f64",
       "value": "0.05"
-    },
-    {
-      "name": "LIQUIDITY_TWAP_MIN_WINDOW_SECONDS",
-      "type": "u64",
-      "value": "1440"
     },
     {
       "name": "MINING_REWARD_AMOUNT",
@@ -3338,11 +2842,6 @@
       "name": "PROOF_DIFFICULTY_NBITS_DEVNET",
       "type": "u32",
       "value": "487501272"
-    },
-    {
-      "name": "RAYDIUM_AMM_CONFIG_INDEX",
-      "type": "u16",
-      "value": "0"
     },
     {
       "name": "REVERIFY_SIGNAL_ACTION",
