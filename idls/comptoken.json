@@ -1,5 +1,5 @@
 {
-  "address": "7j8p5AoS4z1LCPaDujSae6CXLRLKNThFbK5qqniGw9Nf",
+  "address": "EoyKBXR54GaYGcZaCs2g4Q12NJJzhkiFMuDE4TrJqd5",
   "metadata": {
     "name": "comptoken",
     "version": "0.3.1",
@@ -505,7 +505,7 @@
         },
         {
           "name": "usdc_mint",
-          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
         },
         {
           "name": "global_data",
@@ -2076,73 +2076,27 @@
   "errors": [
     {
       "code": 6000,
-      "name": "NullifierAlreadyUsed",
-      "msg": "Nullifier has already been used"
+      "name": "EmptySupply"
     },
     {
       "code": 6001,
-      "name": "SessionAlreadyInUse",
-      "msg": "Session already in use"
+      "name": "ExceededSlippage"
     },
     {
       "code": 6002,
-      "name": "UserDataNotCurrent",
-      "msg": "User data account is not current"
+      "name": "ZeroTradingTokens"
     },
     {
       "code": 6003,
-      "name": "InvalidMiningProof",
-      "msg": "Invalid mining proof submitted"
+      "name": "NotSupportMint"
     },
     {
       "code": 6004,
-      "name": "DuplicateMiningProof",
-      "msg": "Duplicate mining proof submitted"
+      "name": "InvalidVault"
     },
     {
       "code": 6005,
-      "name": "UserDataProofsCapacityExceeded",
-      "msg": "User data proofs capacity exceeded, consider increasing capacity"
-    },
-    {
-      "code": 6006,
-      "name": "InvalidNullifierOwner",
-      "msg": "Invalid nullifier owner"
-    },
-    {
-      "code": 6007,
-      "name": "InvalidVerification",
-      "msg": "Invalid verification for user data"
-    },
-    {
-      "code": 6008,
-      "name": "AccountAlreadyVerified",
-      "msg": "Account has already been verified"
-    },
-    {
-      "code": 6009,
-      "name": "InvalidCapacity",
-      "msg": "Invalid capacity for resizing user data account"
-    },
-    {
-      "code": 6010,
-      "name": "InsufficientFunds",
-      "msg": "Insufficient funds in token account"
-    },
-    {
-      "code": 6011,
-      "name": "AccountAlreadyInitialized",
-      "msg": "Account has already been initialized"
-    },
-    {
-      "code": 6012,
-      "name": "StaleValidBlockhash",
-      "msg": "Stale valid blockhash"
-    },
-    {
-      "code": 6013,
-      "name": "DailyDistributionNotRun",
-      "msg": "Daily distribution has not been run today"
+      "name": "MathOverflow"
     }
   ],
   "types": [
@@ -2871,7 +2825,7 @@
     {
       "name": "USDC_MINT_ADDRESS",
       "type": "pubkey",
-      "value": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     },
     {
       "name": "USER_DATA_SEED",
@@ -2911,7 +2865,7 @@
     {
       "name": "WORLD_APP_ID",
       "type": "bytes",
-      "value": "[97, 112, 112, 95, 54, 53, 57, 57, 57, 54, 52, 97, 50, 57, 54, 52, 49, 101, 52, 55, 99, 54, 102, 51, 56, 99, 53, 54, 50, 100, 97, 48, 54, 50, 56, 100]"
+      "value": "[]"
     },
     {
       "name": "WORLD_ID_PROOF_LENGTH",

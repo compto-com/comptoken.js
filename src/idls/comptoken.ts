@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/comptoken.json`.
  */
 export type Comptoken = {
-  "address": "7j8p5AoS4z1LCPaDujSae6CXLRLKNThFbK5qqniGw9Nf",
+  "address": "EoyKBXR54GaYGcZaCs2g4Q12NJJzhkiFMuDE4TrJqd5",
   "metadata": {
     "name": "comptoken",
     "version": "0.3.1",
@@ -511,7 +511,7 @@ export type Comptoken = {
         },
         {
           "name": "usdcMint",
-          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
         },
         {
           "name": "globalData",
@@ -2082,73 +2082,27 @@ export type Comptoken = {
   "errors": [
     {
       "code": 6000,
-      "name": "nullifierAlreadyUsed",
-      "msg": "Nullifier has already been used"
+      "name": "emptySupply"
     },
     {
       "code": 6001,
-      "name": "sessionAlreadyInUse",
-      "msg": "Session already in use"
+      "name": "exceededSlippage"
     },
     {
       "code": 6002,
-      "name": "userDataNotCurrent",
-      "msg": "User data account is not current"
+      "name": "zeroTradingTokens"
     },
     {
       "code": 6003,
-      "name": "invalidMiningProof",
-      "msg": "Invalid mining proof submitted"
+      "name": "notSupportMint"
     },
     {
       "code": 6004,
-      "name": "duplicateMiningProof",
-      "msg": "Duplicate mining proof submitted"
+      "name": "invalidVault"
     },
     {
       "code": 6005,
-      "name": "userDataProofsCapacityExceeded",
-      "msg": "User data proofs capacity exceeded, consider increasing capacity"
-    },
-    {
-      "code": 6006,
-      "name": "invalidNullifierOwner",
-      "msg": "Invalid nullifier owner"
-    },
-    {
-      "code": 6007,
-      "name": "invalidVerification",
-      "msg": "Invalid verification for user data"
-    },
-    {
-      "code": 6008,
-      "name": "accountAlreadyVerified",
-      "msg": "Account has already been verified"
-    },
-    {
-      "code": 6009,
-      "name": "invalidCapacity",
-      "msg": "Invalid capacity for resizing user data account"
-    },
-    {
-      "code": 6010,
-      "name": "insufficientFunds",
-      "msg": "Insufficient funds in token account"
-    },
-    {
-      "code": 6011,
-      "name": "accountAlreadyInitialized",
-      "msg": "Account has already been initialized"
-    },
-    {
-      "code": 6012,
-      "name": "staleValidBlockhash",
-      "msg": "Stale valid blockhash"
-    },
-    {
-      "code": 6013,
-      "name": "dailyDistributionNotRun",
-      "msg": "Daily distribution has not been run today"
+      "name": "mathOverflow"
     }
   ],
   "types": [
@@ -2877,7 +2831,7 @@ export type Comptoken = {
     {
       "name": "usdcMintAddress",
       "type": "pubkey",
-      "value": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     },
     {
       "name": "userDataSeed",
@@ -2917,7 +2871,7 @@ export type Comptoken = {
     {
       "name": "worldAppId",
       "type": "bytes",
-      "value": "[97, 112, 112, 95, 54, 53, 57, 57, 57, 54, 52, 97, 50, 57, 54, 52, 49, 101, 52, 55, 99, 54, 102, 51, 56, 99, 53, 54, 50, 100, 97, 48, 54, 50, 56, 100]"
+      "value": "[]"
     },
     {
       "name": "worldIdProofLength",
