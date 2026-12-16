@@ -2082,27 +2082,73 @@ export type Comptoken = {
   "errors": [
     {
       "code": 6000,
-      "name": "emptySupply"
+      "name": "nullifierAlreadyUsed",
+      "msg": "Nullifier has already been used"
     },
     {
       "code": 6001,
-      "name": "exceededSlippage"
+      "name": "sessionAlreadyInUse",
+      "msg": "Session already in use"
     },
     {
       "code": 6002,
-      "name": "zeroTradingTokens"
+      "name": "userDataNotCurrent",
+      "msg": "User data account is not current"
     },
     {
       "code": 6003,
-      "name": "notSupportMint"
+      "name": "invalidMiningProof",
+      "msg": "Invalid mining proof submitted"
     },
     {
       "code": 6004,
-      "name": "invalidVault"
+      "name": "duplicateMiningProof",
+      "msg": "Duplicate mining proof submitted"
     },
     {
       "code": 6005,
-      "name": "mathOverflow"
+      "name": "userDataProofsCapacityExceeded",
+      "msg": "User data proofs capacity exceeded, consider increasing capacity"
+    },
+    {
+      "code": 6006,
+      "name": "invalidNullifierOwner",
+      "msg": "Invalid nullifier owner"
+    },
+    {
+      "code": 6007,
+      "name": "invalidVerification",
+      "msg": "Invalid verification for user data"
+    },
+    {
+      "code": 6008,
+      "name": "accountAlreadyVerified",
+      "msg": "Account has already been verified"
+    },
+    {
+      "code": 6009,
+      "name": "invalidCapacity",
+      "msg": "Invalid capacity for resizing user data account"
+    },
+    {
+      "code": 6010,
+      "name": "insufficientFunds",
+      "msg": "Insufficient funds in token account"
+    },
+    {
+      "code": 6011,
+      "name": "accountAlreadyInitialized",
+      "msg": "Account has already been initialized"
+    },
+    {
+      "code": 6012,
+      "name": "staleValidBlockhash",
+      "msg": "Stale valid blockhash"
+    },
+    {
+      "code": 6013,
+      "name": "dailyDistributionNotRun",
+      "msg": "Daily distribution has not been run today"
     }
   ],
   "types": [
