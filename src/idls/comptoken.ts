@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/comptoken.json`.
  */
 export type Comptoken = {
-  "address": "7j8p5AoS4z1LCPaDujSae6CXLRLKNThFbK5qqniGw9Nf",
+  "address": "EoyKBXR54GaYGcZaCs2g4Q12NJJzhkiFMuDE4TrJqd5",
   "metadata": {
     "name": "comptoken",
     "version": "0.3.1",
@@ -511,7 +511,7 @@ export type Comptoken = {
         },
         {
           "name": "usdcMint",
-          "address": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+          "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
         },
         {
           "name": "globalData",
@@ -2877,7 +2877,7 @@ export type Comptoken = {
     {
       "name": "usdcMintAddress",
       "type": "pubkey",
-      "value": "4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"
+      "value": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
     },
     {
       "name": "userDataSeed",
@@ -2917,7 +2917,7 @@ export type Comptoken = {
     {
       "name": "worldAppId",
       "type": "bytes",
-      "value": "[97, 112, 112, 95, 54, 53, 57, 57, 57, 54, 52, 97, 50, 57, 54, 52, 49, 101, 52, 55, 99, 54, 102, 51, 56, 99, 53, 54, 50, 100, 97, 48, 54, 50, 56, 100]"
+      "value": "[]"
     },
     {
       "name": "worldIdProofLength",
